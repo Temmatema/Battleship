@@ -19,10 +19,18 @@ public class Main {
 
         for(Map.Entry<String, Integer> entry : nameShips.entrySet()) {
             System.out.printf("Enter the coordinates of the %s (%d cells):%n", entry.getKey(), entry.getValue());
-            String input = sc.nextLine();
-
-            List<Cell> cells = utils.inputToCells(input, entry.getValue());
-            ships.add(new Ship(entry.getKey(), cells));
+            while (true) {
+                try {
+                    String input = sc.nextLine();
+                    List<Cell> cells = utils.inputToCells(input, entry.getValue());
+                    Ship ship = new Ship(entry.getKey(), cells);
+                    field.printFieldWithShips(ship, utils.getFieldLine());
+                    ships.add(ship);
+                    break;
+                } catch (Exception e) {
+                    System.out.println("Error: " + e.getMessage() + " Try again:");
+                }
+            }
         }
 
         sc.close();
