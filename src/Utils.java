@@ -1,8 +1,14 @@
 import java.util.*;
 
 public class Utils extends Config {
+    private String fieldLine;
+
     private boolean isCorrectChars(char c1, char c2) {
         return (c1 <= col[col.length - 1] && c1 >= col[0]) && (c2 <= col[col.length - 1] && c2 >= col[0]);
+    }
+
+    public String getFieldLine() {
+        return fieldLine;
     }
 
     private boolean isCorrectNums(int num1, int num2) {
@@ -17,7 +23,7 @@ public class Utils extends Config {
         return (Math.abs(ch1 - ch2) + 1) == reference ? "chars" : "";
     }
 
-    private String checkCorrectInputs(char ch1, char ch2, int num1, int num2, int ref) {
+    public String fieldLine(char ch1, char ch2, int num1, int num2, int ref) {
         boolean isChars = isCorrectChars(ch1, ch2);
         boolean isNums = isCorrectNums(num1, num2);
 
@@ -52,14 +58,14 @@ public class Utils extends Config {
         int firstNumber = Integer.parseInt(firstLetters[1]);
         int secondNumber = Integer.parseInt(secondLetters[1]);
 
-        String value = checkCorrectInputs(firstChar, secondChar, firstNumber, secondNumber, shipSize);
+        fieldLine = fieldLine(firstChar, secondChar, firstNumber, secondNumber, shipSize);
 
-        if (!value.isEmpty()) {
+        if (!fieldLine.isEmpty()) {
             if (shipSize > 2) {
                 int k = firstNumber < secondNumber ? 1 : -1;
                 int j = firstChar < secondChar ? 1 : -1;
                 for (int i = 1; i < shipSize - 1; i++) {
-                    switch (value) {
+                    switch (fieldLine) {
                         case "nums": {
                             list.add(new Cell(firstChar, firstNumber + i * k));
                             break;
